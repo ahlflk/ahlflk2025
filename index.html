@@ -40,7 +40,7 @@
             object-fit: cover;
             margin-bottom: 15px;
             filter: drop-shadow(0 0 20px rgba(2, 132, 199, 0.6)) 
-                    drop-shadow(0 0 40px rgba(56, 189, 248, 0.4));
+                    drop-shadow(0 0 40px rgba(56, 189, 248, 0.5));
             border: 2px solid rgba(255, 255, 255, 0.15);
             transform: translateZ(20px);
             transition: all 0.3s ease, transform 0.3s ease, filter 0.3s ease;
@@ -92,7 +92,7 @@
 
         .feature-card:hover {
             transform: translateZ(35px) rotateX(0deg) rotateY(0deg) scale(1.02);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(2, 132, 199, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(2, 132, 199, 0.3);
         }
 
         .feature-icon {
@@ -118,7 +118,7 @@
             background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
             color: #ffffff;
             border: none;
-            box-shadow: 0 5px 15px rgba(2, 132, 199, 0.4);
+            box-shadow: 0 5px 15px rgba(2, 132, 199, 0.5);
             padding: 14px;
             border-radius: 12px;
             font-size: 1.05rem;
@@ -138,7 +138,7 @@
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: #fff;
             border: none;
-            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.5);
             padding: 12px;
             border-radius: 12px;
             text-decoration: none;
@@ -182,6 +182,184 @@
             text-align: center;
         }
 
+        /* Horizontal Swipe Gallery (1 image at a time) */
+        .gallery-wrapper {
+            position: relative;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 14px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+        }
+
+        .gallery-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            gap: 14px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .gallery-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-slide {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            cursor: zoom-in;
+            transition: transform 0.25s ease;
+        }
+
+        .gallery-slide img:hover {
+            transform: scale(1.015);
+        }
+
+        .gallery-caption {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .gallery-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .gallery-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: rgba(15, 165, 233, 0.15);
+            color: #38bdf8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .gallery-btn:hover {
+            background: rgba(15, 165, 233, 0.35);
+            color: #fff;
+        }
+
+        .gallery-dots {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .gallery-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(148, 163, 184, 0.45);
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .gallery-dot.active {
+            width: 22px;
+            background: #38bdf8;
+        }
+
+        /* Fullscreen Lightbox Modal */
+        .lightbox-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.94);
+            backdrop-filter: blur(8px);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+
+        .lightbox-modal.open {
+            display: flex;
+        }
+
+        .lightbox-img {
+            max-width: 94vw;
+            max-height: 80vh;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            margin-top: 12px;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(30, 41, 59, 0.85);
+            color: #fff;
+            font-size: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            background: rgba(15, 23, 42, 0.85);
+            color: #38bdf8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .lightbox-prev {
+            left: 14px;
+        }
+
+        .lightbox-next {
+            right: 14px;
+        }
+
         /* Footer */
         .footer {
             background: rgba(15, 23, 42, 0.8);
@@ -217,7 +395,7 @@
                 <div class="text-secondary mb-3" id="app-version">ဗားရှင်း v1.0.0 • Android</div>
                 
                 <!-- Description Text with Line Break -->
-                <p class="lead mb-4 fs-6" style="color: #e2e8f0; font-weight: 400;">
+                <p class="lead mb-5 fs-6" style="color: #e2e8f0; font-weight: 400;">
                     အင်တာနက်ကို ကုန်ကျသက်သာစွာ အသုံးပြုနိုင်ရန်အတွက်<br>A VPN PRO APK ကိုဖန်တီးထားပါသည်။
                 </p>
 
@@ -246,19 +424,51 @@
                 </div>
 
                 <!-- Dynamic Download Counter Box -->
-                <div class="stats-box mb-4" id="download-count">
+                <div class="stats-box mb-3" id="download-count">
                     📊 ဒေါင်းလုဒ်အရေအတွက်: စစ်ဆေးနေသည်...
+                </div>
+
+                <!-- Swipeable 3-Screenshot Carousel (1 Image at a Time) -->
+                <div class="gallery-wrapper mb-5">
+                    <div class="gallery-track" id="screenshotTrack" aria-label="App Screenshots">
+                        <div class="gallery-slide">
+                            <img src="home.jpg" alt="Home Screen" data-index="0">
+                            <div class="gallery-caption">1/3 • Home Screen (ပုံနှိပ်၍ အပြည့်ကြည့်ရန်)</div>
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="server.jpg" alt="Server Location" data-index="1">
+                            <div class="gallery-caption">2/3 • Server Location (ပုံနှိပ်၍ အပြည့်ကြည့်ရန်)</div>
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="payload.jpg" alt="Payload Tweaks" data-index="2">
+                            <div class="gallery-caption">3/3 • Payload Tweaks (ပုံနှိပ်၍ အပြည့်ကြည့်ရန်)</div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-controls">
+                        <button type="button" class="gallery-btn" id="prevSlide" aria-label="Previous screenshot">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+                        <div class="gallery-dots" id="galleryDots">
+                            <button type="button" class="gallery-dot active" data-index="0" aria-label="Slide 1"></button>
+                            <button type="button" class="gallery-dot" data-index="1" aria-label="Slide 2"></button>
+                            <button type="button" class="gallery-dot" data-index="2" aria-label="Slide 3"></button>
+                        </div>
+                        <button type="button" class="gallery-btn" id="nextSlide" aria-label="Next screenshot">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
                 </div>
 
             </div>
         </div>
 
         <!-- Features Section -->
-        <div class="row justify-content-center g-4 mt-2">
+        <div class="row justify-content-center g-5 mt-2">
             <div class="col-12 text-center mb-1">
                 <h3 class="fw-semibold text-info">A VPN PRO Features</h3>
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-5">
                 <div class="card feature-card h-100 text-center p-3">
                     <div class="feature-icon mb-2">
                         <i class="bi bi-lightning-charge-fill"></i>
@@ -267,7 +477,7 @@
                     <p class="text-secondary small">Experience high-speed connections for smooth browsing, streaming, and gaming.</p>
                 </div>
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-5">
                 <div class="card feature-card h-100 text-center p-3">
                     <div class="feature-icon mb-2">
                         <i class="bi bi-shield-lock-fill"></i>
@@ -276,7 +486,7 @@
                     <p class="text-secondary small">Your online activity stays private & secure with strong encryption.</p>
                 </div>
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-5">
                 <div class="card feature-card h-100 text-center p-3">
                     <div class="feature-icon mb-2">
                         <i class="bi bi-diagram-3-fill"></i>
@@ -294,6 +504,21 @@
         </div>
     </main>
 
+    <!-- Full View Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Full View Screenshot">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close Full View">
+            <i class="bi bi-x-lg"></i>
+        </button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous Full View">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <img src="" alt="" class="lightbox-img" id="lightboxImg">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next Full View">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
@@ -304,7 +529,7 @@
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     
-    <!-- JavaScript for Fetching GitHub Release Download Statistics & 3D Tilt Effect -->
+    <!-- JavaScript for Fetching GitHub Release Download Statistics, Swipe Gallery, Full View & 3D Tilt Effect -->
     <script>
         // Fetch GitHub Release Download Statistics
         fetch('https://api.github.com/repos/ahlflk/ahlflk2025/releases')
@@ -324,6 +549,119 @@
                 console.error('Error fetching download count:', error);
                 document.getElementById('download-count').innerText = '📊 ဒေါင်းလုဒ်အရေအတွက်: ရယူပြီးပါပြီ';
             });
+
+        // Horizontal Swipe Gallery Logic
+        const track = document.getElementById('screenshotTrack');
+        const slides = track.querySelectorAll('.gallery-slide');
+        const slideImages = track.querySelectorAll('.gallery-slide img');
+        const dots = document.querySelectorAll('.gallery-dot');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        let currentIndex = 0;
+
+        function goToSlide(index) {
+            currentIndex = (index + slides.length) % slides.length;
+            track.scrollTo({
+                left: currentIndex * track.clientWidth,
+                behavior: 'smooth'
+            });
+            updateDots();
+        }
+
+        function updateDots() {
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentIndex);
+            });
+        }
+
+        prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                goToSlide(Number(dot.dataset.index));
+            });
+        });
+
+        track.addEventListener('scroll', () => {
+            const index = Math.round(track.scrollLeft / track.clientWidth);
+            if (index !== currentIndex && index >= 0 && index < slides.length) {
+                currentIndex = index;
+                updateDots();
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+            track.scrollTo({ left: currentIndex * track.clientWidth });
+        });
+
+        // Full View Lightbox Logic
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        let lightboxIndex = 0;
+        let touchStartX = 0;
+
+        function showLightbox(index) {
+            lightboxIndex = (index + slideImages.length) % slideImages.length;
+            const targetImg = slideImages[lightboxIndex];
+            lightboxImg.src = targetImg.src;
+            lightboxImg.alt = targetImg.alt;
+            lightboxCaption.textContent = `${lightboxIndex + 1}/${slideImages.length} • ${targetImg.alt}`;
+            lightboxModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        slideImages.forEach((img, idx) => {
+            img.addEventListener('click', () => showLightbox(idx));
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showLightbox(lightboxIndex - 1);
+        });
+        lightboxNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showLightbox(lightboxIndex + 1);
+        });
+
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) {
+                closeLightbox();
+            }
+        });
+
+        // Swipe support inside Full View
+        lightboxModal.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightboxModal.addEventListener('touchend', (e) => {
+            const diffX = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diffX) > 45) {
+                if (diffX < 0) {
+                    showLightbox(lightboxIndex + 1);
+                } else {
+                    showLightbox(lightboxIndex - 1);
+                }
+            }
+        }, { passive: true });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightboxModal.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') showLightbox(lightboxIndex - 1);
+            if (e.key === 'ArrowRight') showLightbox(lightboxIndex + 1);
+        });
 
         // Card tilt effect
         document.querySelectorAll('.feature-card').forEach(card => {
