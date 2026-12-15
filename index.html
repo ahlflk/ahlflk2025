@@ -20,10 +20,15 @@
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             color: #f8fafc;
             min-height: 100vh;
-            perspective: 1200px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        .page-3d-wrap {
+            perspective: 1200px;
+            flex: 1 0 auto;
         }
 
         .container {
@@ -289,15 +294,21 @@
         /* Fullscreen Lightbox Modal */
         .lightbox-modal {
             position: fixed;
-            inset: 0;
-            background: rgba(2, 6, 23, 0.94);
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            background: rgba(2, 6, 23, 0.95);
             backdrop-filter: blur(8px);
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            z-index: 9999;
-            padding: 16px;
+            z-index: 99999;
+            padding: 20px;
+            transform: translateZ(0);
+            isolation: isolate;
         }
 
         .lightbox-modal.open {
@@ -305,35 +316,38 @@
         }
 
         .lightbox-img {
-            max-width: 94vw;
-            max-height: 80vh;
+            max-width: min(92vw, 420px);
+            max-height: 76dvh;
             border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
             object-fit: contain;
+            background: #0f172a;
         }
 
         .lightbox-caption {
             margin-top: 12px;
             color: #e2e8f0;
             font-size: 0.95rem;
+            text-align: center;
         }
 
         .lightbox-close {
             position: fixed;
-            top: 16px;
-            right: 16px;
-            width: 40px;
-            height: 40px;
+            top: max(14px, env(safe-area-inset-top));
+            right: max(14px, env(safe-area-inset-right));
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(30, 41, 59, 0.92);
             color: #fff;
             font-size: 1.2rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            z-index: 100000;
         }
 
         .lightbox-nav {
@@ -343,21 +357,22 @@
             width: 42px;
             height: 42px;
             border-radius: 50%;
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            background: rgba(15, 23, 42, 0.92);
             color: #38bdf8;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            z-index: 100000;
         }
 
         .lightbox-prev {
-            left: 14px;
+            left: 12px;
         }
 
         .lightbox-next {
-            right: 14px;
+            right: 12px;
         }
 
         /* Footer */
@@ -367,7 +382,6 @@
             color: #64748b;
             padding: 1.5rem 0;
             margin-top: 3rem;
-            transform: translateZ(5px);
             text-align: center;
             font-size: 0.85rem;
         }
@@ -382,127 +396,129 @@
 </head>
 <body>
 
-    <!-- Main Section -->
-    <main class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-12 col-md-7 text-center">
-                
-                <!-- App Logo Image -->
-                <img src="avpnpro.png" alt="A VPN PRO Logo" class="logo-img">
-                
-                <!-- App Title & Version -->
-                <h3 class="fw-semibold text-info">A VPN PRO</h3>
-                <div class="text-secondary mb-3" id="app-version">ဗားရှင်း v1.0.0 • Android</div>
-                
-                <!-- Description Text with Line Break -->
-                <p class="lead mb-5 fs-6" style="color: #e2e8f0; font-weight: 400;">
-                    အင်တာနက်ကို ကုန်ကျသက်သာစွာ အသုံးပြုနိုင်ရန်အတွက်<br>A VPN PRO APK ကိုဖန်တီးထားပါသည်။
-                </p>
-
-                <!-- Direct APK Download Button -->
-                <a href="https://github.com/ahlflk/ahlflk2025/releases/download/v1.0.0/A.VPN.PRO_v1.0.0.apk" class="download-btn mb-3" target="_blank">
-                    📥 APK ဒေါင်းလုဒ်လုပ်ရန်
-                </a>
-
-                <!-- Premium Account Buy Button -->
-                <a href="https://t.me/ahlflk2025" class="admin-btn mb-3" target="_blank">
-                    👑 Premium Account 1Month 8000ks ဝယ်ယူရန်
-                </a>
-
-                <!-- Telegram Links Grid (Channel & Group) -->
-                <div class="row g-2 mb-3">
-                    <div class="col-6">
-                        <a href="https://t.me/ahlflk2025channel" class="tg-btn" target="_blank">
-                            📢 Channel
-                        </a>
-                    </div>
-                    <div class="col-6">
-                        <a href="https://t.me/ahlflk2025chat" class="tg-btn" target="_blank">
-                            💬 Group
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Dynamic Download Counter Box -->
-                <div class="stats-box mb-3" id="download-count">
-                    📊 ဒေါင်းလုဒ်အရေအတွက်: စစ်ဆေးနေသည်...
-                </div>
-
-                <!-- Swipeable 3-Screenshot Carousel (1 Image at a Time) -->
-                <div class="gallery-wrapper mb-5">
-                    <div class="gallery-track" id="screenshotTrack" aria-label="App Screenshots">
-                        <div class="gallery-slide">
-                            <img src="home.jpg" alt="Home Screen" data-index="0">
-                            <div class="gallery-caption">1/3 • Home Screen (ပုံနှိပ်၍ အပြည့်ကြည့်ရန်)</div>
-                        </div>
-                        <div class="gallery-slide">
-                            <img src="server.jpg" alt="Server Location" data-index="1">
-                            <div class="gallery-caption">2/3 • Server Location (ပုံနှိပ်၍ အပြည့်ကြည့်ရန်)</div>
-                        </div>
-                        <div class="gallery-slide">
-                            <img src="payload.jpg" alt="Payload Tweaks" data-index="2">
-                            <div class="gallery-caption">3/3 • Payload Tweaks (ပုံနှိပ်၍ အပြည့်ကြည့်ရန်)</div>
-                        </div>
-                    </div>
-
-                    <div class="gallery-controls">
-                        <button type="button" class="gallery-btn" id="prevSlide" aria-label="Previous screenshot">
-                            <i class="bi bi-chevron-left"></i>
-                        </button>
-                        <div class="gallery-dots" id="galleryDots">
-                            <button type="button" class="gallery-dot active" data-index="0" aria-label="Slide 1"></button>
-                            <button type="button" class="gallery-dot" data-index="1" aria-label="Slide 2"></button>
-                            <button type="button" class="gallery-dot" data-index="2" aria-label="Slide 3"></button>
-                        </div>
-                        <button type="button" class="gallery-btn" id="nextSlide" aria-label="Next screenshot">
-                            <i class="bi bi-chevron-right"></i>
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- Features Section -->
-        <div class="row justify-content-center g-5 mt-2">
-            <div class="col-12 text-center mb-1">
-                <h3 class="fw-semibold text-info">A VPN PRO Features</h3>
-            </div>
-            <div class="col-12 col-md-5">
-                <div class="card feature-card h-100 text-center p-3">
-                    <div class="feature-icon mb-2">
-                        <i class="bi bi-lightning-charge-fill"></i>
-                    </div>
-                    <h5 class="fw-bold mb-2 text-white">Fast Speed</h5>
-                    <p class="text-secondary small">Experience high-speed connections for smooth browsing, streaming, and gaming.</p>
-                </div>
-            </div>
-            <div class="col-12 col-md-5">
-                <div class="card feature-card h-100 text-center p-3">
-                    <div class="feature-icon mb-2">
-                        <i class="bi bi-shield-lock-fill"></i>
-                    </div>
-                    <h5 class="fw-bold mb-2 text-white">Protect Your Privacy</h5>
-                    <p class="text-secondary small">Your online activity stays private & secure with strong encryption.</p>
-                </div>
-            </div>
-            <div class="col-12 col-md-5">
-                <div class="card feature-card h-100 text-center p-3">
-                    <div class="feature-icon mb-2">
-                        <i class="bi bi-diagram-3-fill"></i>
-                    </div>
-                    <h5 class="fw-bold mb-2 text-white">Multi-Protocol Support</h5>
-                    <p class="text-secondary small mb-0">
-                        SSH+WebSocket<br>
-                        OVPN+WebSocket<br>
-                        UDP Hysteria<br>
-                        Slow DNS<br>
-                        V2ray
+    <div class="page-3d-wrap">
+        <!-- Main Section -->
+        <main class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-7 text-center">
+                    
+                    <!-- App Logo Image -->
+                    <img src="avpnpro.png" alt="A VPN PRO Logo" class="logo-img">
+                    
+                    <!-- App Title & Version -->
+                    <h3 class="fw-semibold text-info">A VPN PRO</h3>
+                    <div class="text-secondary mb-3" id="app-version">ဗားရှင်း v1.0.0 • Android</div>
+                    
+                    <!-- Description Text with Line Break -->
+                    <p class="lead mb-5 fs-6" style="color: #e2e8f0; font-weight: 400;">
+                        အင်တာနက်ကို ကုန်ကျသက်သာစွာ အသုံးပြုနိုင်ရန်အတွက်<br>A VPN PRO APK ကိုဖန်တီးထားပါသည်။
                     </p>
+
+                    <!-- Direct APK Download Button -->
+                    <a href="https://github.com/ahlflk/ahlflk2025/releases/download/v1.0.0/A.VPN.PRO_v1.0.0.apk" class="download-btn mb-3" target="_blank">
+                        📥 APK ဒေါင်းလုဒ်လုပ်ရန်
+                    </a>
+
+                    <!-- Premium Account Buy Button -->
+                    <a href="https://t.me/ahlflk2025" class="admin-btn mb-3" target="_blank">
+                        👑 Premium Account 1Month 8000ks ဝယ်ယူရန်
+                    </a>
+
+                    <!-- Telegram Links Grid (Channel & Group) -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <a href="https://t.me/ahlflk2025channel" class="tg-btn" target="_blank">
+                                📢 Channel
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a href="https://t.me/ahlflk2025chat" class="tg-btn" target="_blank">
+                                💬 Group
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Download Counter Box -->
+                    <div class="stats-box mb-3" id="download-count">
+                        📊 ဒေါင်းလုဒ်အရေအတွက်: စစ်ဆေးနေသည်...
+                    </div>
+
+                    <!-- Swipeable 3-Screenshot Carousel (1 Image at a Time) -->
+                    <div class="gallery-wrapper mb-5">
+                        <div class="gallery-track" id="screenshotTrack" aria-label="App Screenshots">
+                            <div class="gallery-slide">
+                                <img src="home.jpg" alt="Home Screen" data-index="0">
+                                <div class="gallery-caption">1/3 • Home Screen (ပုံနှိပ်၍ အပြည့်ကြည့်ရန်)</div>
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="server.jpg" alt="Server Location" data-index="1">
+                                <div class="gallery-caption">2/3 • Server Location (ပုံနှိပ်၍ အပြည့်ကြည့်ရန်)</div>
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="payload.jpg" alt="Payload Tweaks" data-index="2">
+                                <div class="gallery-caption">3/3 • Payload Tweaks (ပုံနှိပ်၍ အပြည့်ကြည့်ရန်)</div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-controls">
+                            <button type="button" class="gallery-btn" id="prevSlide" aria-label="Previous screenshot">
+                                <i class="bi bi-chevron-left"></i>
+                            </button>
+                            <div class="gallery-dots" id="galleryDots">
+                                <button type="button" class="gallery-dot active" data-index="0" aria-label="Slide 1"></button>
+                                <button type="button" class="gallery-dot" data-index="1" aria-label="Slide 2"></button>
+                                <button type="button" class="gallery-dot" data-index="2" aria-label="Slide 3"></button>
+                            </div>
+                            <button type="button" class="gallery-btn" id="nextSlide" aria-label="Next screenshot">
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
                 </div>
             </div>
-        </div>
-    </main>
+
+            <!-- Features Section -->
+            <div class="row justify-content-center g-5 mt-2">
+                <div class="col-12 text-center mb-1">
+                    <h3 class="fw-semibold text-info">A VPN PRO Features</h3>
+                </div>
+                <div class="col-12 col-md-5">
+                    <div class="card feature-card h-100 text-center p-3">
+                        <div class="feature-icon mb-2">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2 text-white">Fast Speed</h5>
+                        <p class="text-secondary small">Experience high-speed connections for smooth browsing, streaming, and gaming.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-5">
+                    <div class="card feature-card h-100 text-center p-3">
+                        <div class="feature-icon mb-2">
+                            <i class="bi bi-shield-lock-fill"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2 text-white">Protect Your Privacy</h5>
+                        <p class="text-secondary small">Your online activity stays private & secure with strong encryption.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-5">
+                    <div class="card feature-card h-100 text-center p-3">
+                        <div class="feature-icon mb-2">
+                            <i class="bi bi-diagram-3-fill"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2 text-white">Multi-Protocol Support</h5>
+                        <p class="text-secondary small mb-0">
+                            SSH+WebSocket<br>
+                            OVPN+WebSocket<br>
+                            UDP Hysteria<br>
+                            Slow DNS<br>
+                            V2ray
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
 
     <!-- Full View Lightbox Modal -->
     <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Full View Screenshot">
@@ -611,12 +627,15 @@
             lightboxImg.src = targetImg.src;
             lightboxImg.alt = targetImg.alt;
             lightboxCaption.textContent = `${lightboxIndex + 1}/${slideImages.length} • ${targetImg.alt}`;
+            lightboxModal.scrollTop = 0;
             lightboxModal.classList.add('open');
+            document.documentElement.style.overflow = 'hidden';
             document.body.style.overflow = 'hidden';
         }
 
         function closeLightbox() {
             lightboxModal.classList.remove('open');
+            document.documentElement.style.overflow = '';
             document.body.style.overflow = '';
         }
 
