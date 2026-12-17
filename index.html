@@ -39,14 +39,16 @@
 
         /* Logo Image Animations */
         .logo-img {
-            width: 96px;
-            height: 96px;
-            border-radius: 22px;
+            display: block;
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
             object-fit: cover;
-            margin-bottom: 15px;
+            margin: 0 auto 15px;
+            background: #ffffff;
             filter: drop-shadow(0 0 20px rgba(2, 132, 199, 0.6)) 
                     drop-shadow(0 0 40px rgba(56, 189, 248, 0.5));
-            border: 2px solid rgba(255, 255, 255, 0.15);
+            border: 2.5px solid rgba(255, 255, 255, 0.22);
             transform: translateZ(20px);
             transition: all 0.3s ease, transform 0.3s ease, filter 0.3s ease;
             animation: imageLoad 1.2s ease-out forwards, imageBreath 4s infinite ease-in-out;
